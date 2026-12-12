@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sternekarte – NFC-Bewertungskarten &amp; Thekenaufsteller für Google-Bewertungen</title>
-<meta name="description" content="Kunde tippt mit dem Handy an, die Google-Bewertung öffnet sich. NFC-Bewertungskarten in 5 Designs und Thekenaufsteller in Schwarz und Weiß. Fertig eingerichtet, kein Abo.">
+<meta name="description" content="Kunde tippt mit dem Handy an, die Google-Bewertung öffnet sich. NFC-Bewertungskarten in 5 Designs und Thekenaufsteller in Schwarz und Weiß. Fertig eingerichtet, kein Abo. Starter-Set ab 39,99 €, versandkostenfrei.">
 <meta property="og:title" content="Sternekarte – mehr Google-Bewertungen mit einem Antippen">
 <meta property="og:description" content="NFC-Bewertungskarten in 5 Designs und Thekenaufsteller. Fertig eingerichtet, kein Abo.">
 <meta property="og:image" content="/spot-pink.jpg">
@@ -226,9 +226,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <h1>Mehr Sterne.<br>Mehr Kunden.</h1>
     <p class="sub">Kunde tippt mit dem Handy an, deine Google-Bewertung öffnet sich. Fertig eingerichtet geliefert, ohne App, ohne Abo.</p>
     <div class="ctas">
-      <a class="btn" href="#bestellen">Jetzt bestellen</a>
+      <a class="btn" href="#bestellen">Starter-Set für 39,99 €</a>
       <a class="btn ghost" href="#designs">Designs ansehen ›</a>
     </div>
+    <p class="sub" style="font-size:15px;margin-top:14px">Aufsteller + 2 Karten, fertig programmiert. Einzelkarte 19,99 €. Versandkostenfrei, kein Abo.</p>
     <div class="hero-stage">
       <div class="hero-side l"><img src="karte-sternenhimmel.jpg" alt="Sternekarte Sternenhimmel"></div>
       <div class="phone"><video id="spot" muted playsinline autoplay preload="metadata" poster="spot-pink.jpg"></video></div>
@@ -311,14 +312,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="head reveal">
       <div class="kicker">Bestellen</div>
       <h2>Wähle dein Paket.</h2>
-      <p>Sets sparen bis zu 45 €. Kein Abo, keine laufenden Kosten.</p>
+      <p>Im Paket sparst du bis zu 29,97 €. Kein Abo, keine laufenden Kosten.</p>
     </div>
 
     <div class="shop" id="shop">
       <div>
         <div class="stepbox">
           <h3><span class="num">1</span>Paket</h3>
-          <p class="hint">Alle Sets kosten 100 €.</p>
+          <p class="hint">Alles fertig programmiert und versandkostenfrei in Deutschland.</p>
           <div class="pkg-group">Sets</div>
           <div class="pkgs" id="pkgs-sets"></div>
           <div class="pkg-group">Einzeln</div>
@@ -446,11 +447,10 @@ var CONFIG = {
   web3formsKey: 'da25d44d-6497-4305-9077-19e424e07c7e',
   // Stripe-Zahlungslinks je Paket eintragen (https://buy.stripe.com/...). Leer = Zahlungslink kommt per Mail.
   stripe: {
-    laden:'https://buy.stripe.com/5kQ8wOenoePTcQpdz77kc00',
-    team:'https://buy.stripe.com/cNi5kC2EG6jn3fP66F7kc01',
-    doppel:'https://buy.stripe.com/9B600i5QS0Z303DfHf7kc02',
-    karte:'https://buy.stripe.com/6oUdR83IKgY1aIh3Yx7kc03',
-    aufsteller:'https://buy.stripe.com/9B64gya782376s1gLj7kc04'
+    starter:'https://buy.stripe.com/9B628q3IKgY1g2B1Qp7kc05',
+    team:'https://buy.stripe.com/00w4gy1AC9vzg2B0Ml7kc08',
+    karte:'https://buy.stripe.com/9B6bJ06UW0Z35nX66F7kc07',
+    aufsteller:'https://buy.stripe.com/4gMdR85QSdLP4jTbqZ7kc06'
   }
 };
 var DESIGNS = [
@@ -461,16 +461,15 @@ var DESIGNS = [
   {id:'ok', name:'OK reicht nicht.'}
 ];
 var PKGS = [
-  {id:'laden', group:'sets', t:'Laden-Set', d:'1 Aufsteller + 2 Karten', price:100, value:119.97, cards:2, stands:1, badge:'Bestseller'},
-  {id:'team', group:'sets', t:'Team-Set', d:'5 Karten, eine für jeden im Team', price:100, value:149.95, cards:5, stands:0},
-  {id:'doppel', group:'sets', t:'Doppel-Set', d:'2 Aufsteller, für zwei Kassen', price:100, value:119.98, cards:0, stands:2},
-  {id:'karte', group:'single', t:'Karte', d:'Ein Design deiner Wahl', price:29.99, cards:1, stands:0, qty:true},
-  {id:'aufsteller', group:'single', t:'Aufsteller', d:'Schwarz oder Weiß', price:59.99, cards:0, stands:1, qty:true}
+  {id:'starter', group:'sets', t:'Starter-Set', d:'1 Aufsteller + 2 Karten', price:39.99, value:49.98, cards:2, stands:1, badge:'Bestseller'},
+  {id:'team', group:'sets', t:'Team-Paket', d:'4 Karten, eine für jeden im Team', price:49.99, value:79.96, cards:4, stands:0},
+  {id:'karte', group:'single', t:'Karte', d:'Ein Design deiner Wahl', price:19.99, cards:1, stands:0, qty:true},
+  {id:'aufsteller', group:'single', t:'Aufsteller + Karte', d:'Schwarz oder Weiß, inkl. 1 Karte', price:29.99, cards:1, stands:1, qty:true}
 ];
 /* ============================= */
 
 var eur = function(n){ return n.toLocaleString('de-DE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}) + ' €'; };
-var state = { pkg:'laden', qty:1, cards:[], stands:[] };
+var state = { pkg:'starter', qty:1, cards:[], stands:[] };
 
 function renderPkgs(){
   ['sets','single'].forEach(function(g){
